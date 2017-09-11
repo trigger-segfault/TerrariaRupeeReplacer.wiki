@@ -1,6 +1,6 @@
 # **Welcome to the Rupee Replacer Wiki!** ![AppIcon](http://i.imgur.com/RmM4SEj.png)
 
-![Window Preview](http://i.imgur.com/4QcNOF5.png)
+![Window Preview](http://i.imgur.com/NYvb6rJ.png)
 
 Terraria Rupee Replacer is a patcher for turning all aspects of coins into rupees. From images and sounds, to text and text color. The program also allows the user to select which color rupees to use.
 
