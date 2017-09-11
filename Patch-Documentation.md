@@ -2,6 +2,8 @@
 
 Below is all of the information on how functions are injected into the Terraria executable. Click on The *Original* or *Replacement* text to view the function. Local variable names referenced in the *Replacement* functions should be changed to the name the local variable has in the *Original* decompiled function. Functions in **bold** are the original Terraria functions and the functions below are what gets injected into the original Terraria functions.
 
+**tModLoader:** Code replaced by Terraria Rupee Replacer is, for the most part, completely untouched by tModLoader, so it's relatively easy to patch. The major differences are changes to the index of local variables and occasionally the OpCodes used to interact with local variables.
+
 **Recommended Tool:** [dnSpy](https://github.com/0xd4d/dnSpy)
 
 ***
@@ -11,7 +13,7 @@ Below is all of the information on how functions are injected into the Terraria 
 **`static void ItemText.NewText(Item newItem, int stack, bool noStack, bool longText)`**
 
 `Vector2 OnCoinText(Item, int)`
-<details><summary>Original</summary>
+<details><summary><a href="">Original</a></summary>
 
 ```C#
 for (int i = 0; i < 20; i++) {
