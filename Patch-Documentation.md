@@ -13,7 +13,7 @@ Below is all of the information on how functions are injected into the Terraria 
 **`static void ItemText.NewText(Item newItem, int stack, bool noStack, bool longText)`**
 
 `Vector2 OnCoinText(Item, int)`
-<details><summary><a href="">Original</a></summary>
+<details><summary><a href="#">Original</a></summary>
 
 ```C#
 for (int i = 0; i < 20; i++) {
