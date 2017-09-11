@@ -1,4 +1,4 @@
-# **Update Documentation**
+# **Patch Documentation**
 
 Below is all of the information on how functions are injected into the Terraria executable. Click on The *Original* or *Replacement* text to view the function.. Local variable names referenced in the *Replacement* functions should be changed to the name the local variable has in the *Original* decompiled function. Functions in **bold** are the original Terraria functions and the functions below are what gets injected into the original Terraria functions.
 
