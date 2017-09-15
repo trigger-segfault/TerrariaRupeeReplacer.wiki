@@ -13,6 +13,7 @@ Terraria Rupee Replacer is a patcher for turning all aspects of coins into rupee
 See the following pages for all of the information you'll need on Terraria Rupee Replacer.
 
 * **[[Modifications]]**
+* **[[Localization]]**
 * **[[Patch Documentation]]**
 * **[[Known Bugs]]**
 * **[[Credits]]**
