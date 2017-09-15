@@ -16,14 +16,18 @@ Although these macros are not defined in the current translation files. They are
 Macro|Output
 :-|:-
 `{$Rupee.Copper}`|Uppercase copper rupee color
-`{$Rupee.copper}`|Lowercase copper rupee color
 `{$Rupee.Silver}`|Uppercase silver rupee color
-`{$Rupee.silver}`|Lowercase silver rupee color
 `{$Rupee.Gold}`|Uppercase gold rupee color
-`{$Rupee.gold}`|Lowercase gold rupee color
 `{$Rupee.Platinum}`|Uppercase platinum rupee color
+`{$Rupee.copper}`|Lowercase copper rupee color
+`{$Rupee.silver}`|Lowercase silver rupee color
+`{$Rupee.gold}`|Lowercase gold rupee color
 `{$Rupee.platinum}`|Lowercase platinum rupee color
 
 ### More Grammar Options
 
 If you believe there is a need for another grammar macro for colors for your language then please include that when presenting changes to localization. These macros can be programmed in afterwards.
+
+## Submitting Corrections
+
+Corrections can be submitted here on GitHub, or on the [Terraria Forums post](https://forums.terraria.org/index.php?threads/rupee-replacer-change-coins-into-rupees-vanilla-tmodloader.61916/).
