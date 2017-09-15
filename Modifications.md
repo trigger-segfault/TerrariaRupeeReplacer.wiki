@@ -11,3 +11,9 @@ Below are the list of modifications made with Terraria Rupee Replacer.
 * Changes death dropped coins text.
 * Changes coin movement glow color.
 * Changes coin names.
+* Changes all references to coins into rupees.
+* Recolors Coin Gun bullets.
+* Resprites the Coin Gun (optional)
+* Resprites the Lucky Coin (optional)
+* Resprites the Coin Ring (optional)
+* Resprites the Coin Portal (optional)
