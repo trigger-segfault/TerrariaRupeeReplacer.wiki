@@ -12,7 +12,7 @@ Below is all of the information on how functions are injected into the Terraria 
 
 **`static void ItemText.NewText(Item newItem, int stack, bool noStack, bool longText)`**
 
-`Vector2 OnCoinText(Item, int)`
+`Vector2 OnCoinPickupText(Item, int)`
 <details><summary>Original</summary>
 
 ```C#
@@ -71,13 +71,13 @@ for (int i = 0; i < 20; i++) {
     if (Main.itemText[i].active && (Main.itemText[i].name == newItem.AffixName() || (flag && Main.itemText[i].coinText)) && !Main.itemText[i].NoStack && !noStack) {
         //[...]
         if (flag && Main.itemText[i].coinText) {
-            vector = OnCoinText(newItem, i)
+            vector = CoinReplacer.OnCoinPickupText(newItem, i)
         }
         //[...]
 ```
 </details><br>
 
-`void OnCoinText2(Item, int)`
+`void OnCoinPickupText2(Item, int)`
 <details><summary>Original</summary>
 
 ```C#
@@ -135,7 +135,7 @@ if (num2 >= 0) {
 if (num2 >= 0) {
     //[...]
     if (Main.itemText[num2].coinText) {
-        OnCoinText2(newItem, num2)
+        CoinReplacer.OnCoinPickupText2(newItem, num2)
     }
     return;
 ```
@@ -156,17 +156,17 @@ Technically this function is never used when overriding `ItemText.NewText` howev
 </details><details><summary>Replacement</summary>
 
 ```C#
-OnValueToName(this);
+CoinReplacer.OnValueToName(this);
 ```
 </details>
 
 ***
 
-## Buy/Sell Price Text
+## NPC Shop Price Text
 
 **`void Main.MouseText_DrawItemTooltip(int rare, byte diff, int X, int Y)`**
 
-`Color OnCoinStoreValue(Color, int, string[], int)`
+`Color OnNPCShopPrice(Color, int, string[], int)`
 
 <details><summary>Original</summary>
 
@@ -271,7 +271,7 @@ if (Main.npcShop > 0) {
     int storeValue = Main.HoverItem.GetStoreValue();
     //[...]
     else if (Main.HoverItem.GetStoreValue() > 0) {
-        color = OnCoinStoreValue(color, num4, array, storeValue);
+        color = CoinReplacer.OnNPCShopPrice(color, num4, array, storeValue);
         num4++;
     }
     //[...]
@@ -399,10 +399,232 @@ if (Main.InReforgeMenu) {
             }
             num60 /= 3;
             string text3;
-            text3 = OnReforgeCost(num60);
+            text3 = CoinReplacer.OnReforgeCost(num60);
             ItemSlot.DrawSavings(Main.spriteBatch, (float)(num58 + 130), (float)this.invBottom, true);
             ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, Main.fontMouseText, text3, new Vector2((float)(num58 + 50) + Main.fontMouseText.MeasureString(text2).X, (float)num59), Color.White, 0f, Vector2.Zero, Vector2.One, -1f, 2f);
             //[...]
+```
+</details>
+
+***
+
+## Nurse and Tax Collector Text
+
+**`void Main.GUIChatDrawInner()`**
+
+`void OnTaxCollect(ref string, ref Color, ref int)`
+
+<details><summary>Original</summary>
+
+```C#
+else if (Main.npc[Main.player[Main.myPlayer].talkNPC].type == 441) {
+    if (Main.player[Main.myPlayer].taxMoney <= 0) {
+        focusText = Lang.inter[89].Value;
+    }
+    else {
+        string text = "";
+        int num8 = 0;
+        int num9 = 0;
+        int num10 = 0;
+        int num11 = 0;
+        int num12 = Main.player[Main.myPlayer].taxMoney;
+        if (num12 < 0) {
+            num12 = 0;
+        }
+        num6 = num12;
+        if (num12 >= 1000000) {
+            num8 = num12 / 1000000;
+            num12 -= num8 * 1000000;
+        }
+        if (num12 >= 10000) {
+            num9 = num12 / 10000;
+            num12 -= num9 * 10000;
+        }
+        if (num12 >= 100) {
+            num10 = num12 / 100;
+            num12 -= num10 * 100;
+        }
+        if (num12 >= 1) {
+            num11 = num12;
+        }
+        if (num8 > 0) {
+            text = string.Concat(new object[] {
+                text,
+                num8,
+                " ",
+                Lang.inter[15].Value,
+                " "
+            });
+        }
+        if (num9 > 0) {
+            text = string.Concat(new object[] {
+                text,
+                num9,
+                " ",
+                Lang.inter[16].Value,
+                " "
+            });
+        }
+        if (num10 > 0) {
+            text = string.Concat(new object[] {
+                text,
+                num10,
+                " ",
+                Lang.inter[17].Value,
+                " "
+            });
+        }
+        if (num11 > 0) {
+            text = string.Concat(new object[] {
+                text,
+                num11,
+                " ",
+                Lang.inter[18].Value,
+                " "
+            });
+        }
+        float num13 = (float)Main.mouseTextColor / 255f;
+        if (num8 > 0) {
+            color2 = new Color((int)((byte)(220f * num13)), (int)((byte)(220f * num13)), (int)((byte)(198f * num13)), (int)Main.mouseTextColor);
+        }
+        else if (num9 > 0) {
+            color2 = new Color((int)((byte)(224f * num13)), (int)((byte)(201f * num13)), (int)((byte)(92f * num13)), (int)Main.mouseTextColor);
+        }
+        else if (num10 > 0) {
+            color2 = new Color((int)((byte)(181f * num13)), (int)((byte)(192f * num13)), (int)((byte)(193f * num13)), (int)Main.mouseTextColor);
+        }
+        else if (num11 > 0) {
+            color2 = new Color((int)((byte)(246f * num13)), (int)((byte)(138f * num13)), (int)((byte)(96f * num13)), (int)Main.mouseTextColor);
+        }
+        if (text == "") {
+            focusText = Lang.inter[89].Value;
+        }
+        else {
+            text = text.Substring(0, text.Length - 1);
+            focusText = Lang.inter[89].Value + " (" + text + ")";
+        }
+    }
+}
+else if (Main.npc[Main.player[Main.myPlayer].talkNPC].type == 18) {
+```
+</details><details><summary>Replacement</summary>
+
+```C#
+else if (Main.npc[Main.player[Main.myPlayer].talkNPC].type == 441) {
+    if (Main.player[Main.myPlayer].taxMoney <= 0) {
+        focusText = Lang.inter[89].Value;
+    }
+    else {
+        CoinReplacer.OnTaxCollect(ref focusText, ref color2, ref num6);
+    }
+}
+else if (Main.npc[Main.player[Main.myPlayer].talkNPC].type == 18) {
+```
+</details><br>
+
+`void OnNurseHeal(ref string, ref Color, ref int)`
+
+<details><summary>Original</summary>
+
+```C#
+else if (Main.npc[Main.player[Main.myPlayer].talkNPC].type == 18) {
+    string text2 = "";
+    int num14 = 0;
+    int num15 = 0;
+    int num16 = 0;
+    int num17 = 0;
+    int num18 = num6;
+    if (num18 > 0) {
+        num18 = (int)((double)num18 * 0.75);
+        if (num18 < 1) {
+            num18 = 1;
+        }
+    }
+    if (num18 < 0) {
+        num18 = 0;
+    }
+    num6 = num18;
+    if (num18 >= 1000000) {
+        num14 = num18 / 1000000;
+        num18 -= num14 * 1000000;
+    }
+    if (num18 >= 10000) {
+        num15 = num18 / 10000;
+        num18 -= num15 * 10000;
+    }
+    if (num18 >= 100) {
+        num16 = num18 / 100;
+        num18 -= num16 * 100;
+    }
+    if (num18 >= 1) {
+        num17 = num18;
+    }
+    if (num14 > 0) {
+        text2 = string.Concat(new object[] {
+            text2,
+            num14,
+            " ",
+            Lang.inter[15].Value,
+            " "
+        });
+    }
+    if (num15 > 0) {
+        text2 = string.Concat(new object[] {
+            text2,
+            num15,
+            " ",
+            Lang.inter[16].Value,
+            " "
+        });
+    }
+    if (num16 > 0) {
+        text2 = string.Concat(new object[] {
+            text2,
+            num16,
+            " ",
+            Lang.inter[17].Value,
+            " "
+        });
+    }
+    if (num17 > 0) {
+        text2 = string.Concat(new object[] {
+            text2,
+            num17,
+            " ",
+            Lang.inter[18].Value,
+            " "
+        });
+    }
+    float num19 = (float)Main.mouseTextColor / 255f;
+    if (num14 > 0) {
+        color2 = new Color((int)((byte)(220f * num19)), (int)((byte)(220f * num19)), (int)((byte)(198f * num19)), (int)Main.mouseTextColor);
+    }
+    else if (num15 > 0) {
+        color2 = new Color((int)((byte)(224f * num19)), (int)((byte)(201f * num19)), (int)((byte)(92f * num19)), (int)Main.mouseTextColor);
+    }
+    else if (num16 > 0) {
+        color2 = new Color((int)((byte)(181f * num19)), (int)((byte)(192f * num19)), (int)((byte)(193f * num19)), (int)Main.mouseTextColor);
+    }
+    else if (num17 > 0) {
+        color2 = new Color((int)((byte)(246f * num19)), (int)((byte)(138f * num19)), (int)((byte)(96f * num19)), (int)Main.mouseTextColor);
+    }
+    if (text2 == "") {
+        focusText = Lang.inter[54].Value;
+    }
+    else {
+        text2 = text2.Substring(0, text2.Length - 1);
+        focusText = Lang.inter[54].Value + " (" + text2 + ")";
+    }
+}
+if (!flag) {
+```
+</details><details><summary>Replacement</summary>
+
+```C#
+else if (Main.npc[Main.player[Main.myPlayer].talkNPC].type == 18) {
+    CoinReplacer.OnNurseHeal(ref focusText, ref color2, ref num6);
+}
+if (!flag) {
 ```
 </details>
 
@@ -422,7 +644,7 @@ if (Main.InReforgeMenu) {
 </details><details><summary>Replacement</summary>
 
 ```C#
-return OnValueToCoins(value);
+return CoinReplacer.OnValueToCoins(value);
 ```
 </details>
 
@@ -432,7 +654,7 @@ return OnValueToCoins(value);
 
 **`static void Dust.UpdateDust()`**
 
-`void OnCoinSparkle(Dust)`
+`void OnCoinGlow(Dust)`
 
 <details><summary>Original</summary>
 
@@ -509,7 +731,7 @@ for (int i = 0; i < 6000; i++) {
         if (dust.active) {
             //[...]
             else if (dust.type >= 244 && dust.type <= 247) {
-                OnCoinSparkle(dust);
+                CoinReplacer.OnCoinGlow(dust);
             }
             else if (dust.type == 43) {
                //[...]
@@ -518,11 +740,11 @@ for (int i = 0; i < 6000; i++) {
 
 ***
 
-## Coin Names Override
+## Localization Injection
 
 **`void LanguageManager.LoadLanguage(GameCulture culture)`**
 
-`void OnLoadCoinNames(Dictionary<string, LocalizedText>)`
+`void OnLoadLocalizations(GameCulture culture)`
 
 <details><summary>Original</summary>
 
@@ -537,10 +759,10 @@ this.ProcessCopyCommandsInTexts();
 
 ```C#
 this.LoadFilesForCulture(culture);
+CoinReplacer.OnLoadLocalizations(culture);
 if (this.OnLanguageChanging != null) {
     this.OnLanguageChanging(this);
 }
-OnLoadCoinNames(this._localizedTexts);
 this.ProcessCopyCommandsInTexts();
 ```
 </details>
