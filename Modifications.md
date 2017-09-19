@@ -6,7 +6,8 @@ Below are the list of modifications made with Terraria Rupee Replacer.
 * Recolors coin sparkles.
 * Changes coin sounds.
 * Changes coin pickup text and color.
-* Changes buy and sell price text and color.
+* Changes NPC shop price text and color.
+* Changes Nurse and Tax Collector menu text.
 * Changes reforge cost text and color.
 * Changes death dropped coins text.
 * Changes coin movement glow color.
