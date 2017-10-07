@@ -168,6 +168,8 @@ CoinReplacer.OnValueToName(this);
 
 `Color OnNPCShopPrice(Color, int, string[], int)`
 
+*This function contains differences between Vanilla and tModLoader.*
+
 <details><summary>Original</summary>
 
 ```C#
@@ -248,6 +250,10 @@ if (Main.npcShop > 0) {
         else {
             array[num4] = Lang.tip[50].Value + " " + text;
         }
+        #if TMOD
+        // tModLoader-specific code
+        array4[num4] = "Price";
+        #endif
         num4++;
         if (num26 > 0) {
             color = new Color((int)((byte)(220f * num25)), (int)((byte)(220f * num25)), (int)((byte)(198f * num25)), a);
@@ -272,6 +278,10 @@ if (Main.npcShop > 0) {
     //[...]
     else if (Main.HoverItem.GetStoreValue() > 0) {
         color = CoinReplacer.OnNPCShopPrice(color, num4, array, storeValue);
+        #if TMOD
+        // tModLoader-specific code
+        array4[num4] = "Price";
+        #endif
         num4++;
     }
     //[...]
